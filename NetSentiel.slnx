@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Agent/Agent.csproj" />
+  <Project Path="Application/Application.csproj" />
+  <Project Path="Contracts/Contracts.csproj" />
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="Infrastructure/Infrastructure.csproj" />
+  <Project Path="Web/Web.csproj" />
+</Solution>

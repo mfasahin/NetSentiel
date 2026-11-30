@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "Ağ Paneli";
+}
+
+<div class="dashboard-page">
+    <section class="dashboard-heading" aria-labelledby="dashboard-title">
+        <div>
+            <div class="eyebrow"><span class="status-dot"></span> AĞ GÖZETİMİ</div>
+            <h1 id="dashboard-title">Ağınızın durumu</h1>
+            <p class="dashboard-subtitle">Ev ağınıza bağlı cihazları ve önemli değişiklikleri tek yerden takip edin.</p>
+        </div>
+        <div class="heading-actions">
+            <span class="demo-badge"><span aria-hidden="true">ⓘ</span> Demo verisi</span>
+            <button class="button button-primary" type="button" disabled title="Ağ oluşturma akışı henüz hazır değil">
+                <span aria-hidden="true">＋</span> Ağ ekle
+            </button>
+        </div>
+    </section>
+
+    <section class="network-banner" aria-label="Seçili ağ">
+        <div class="network-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.8 9.1a14.1 14.1 0 0 1 18.4 0M5.8 12.2a9.5 9.5 0 0 1 12.4 0m-9.2 3.1a4.8 4.8 0 0 1 6 0M12 19h.01" /></svg></div>
+        <div class="network-info"><span class="network-label">İZLENEN AĞ</span><strong>Ev Ağı</strong><span class="network-meta">192.168.1.0/24 <i>·</i> Son tarama: 2 dakika önce</span></div>
+        <div class="network-health"><span class="health-pulse"></span> Agent bağlı</div>
+        <button class="network-switch" type="button" disabled aria-label="Ağ seç">⌄</button>
+    </section>
+
+    <section class="metric-grid" aria-label="Ağ özeti">
+        <article class="metric-card"><div class="metric-top"><span>ÇEVRİMİÇİ CİHAZ</span><span class="metric-icon blue">⌘</span></div><div class="metric-value">12 <span>/ 14</span></div><div class="metric-foot"><span class="metric-positive">↑ 2</span> bu hafta eklendi</div></article>
+        <article class="metric-card"><div class="metric-top"><span>GÜVENİLİR CİHAZ</span><span class="metric-icon green">✓</span></div><div class="metric-value">10 <span>cihaz</span></div><div class="metric-foot">Ağınızdaki cihazların %71’i</div></article>
+        <article class="metric-card"><div class="metric-top"><span>AÇIK RİSKLİ PORT</span><span class="metric-icon amber">⌁</span></div><div class="metric-value">2 <span>port</span></div><div class="metric-foot"><span class="metric-warning">İnceleme önerilir</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>OKUNMAMIŞ UYARI</span><span class="metric-icon violet">♧</span></div><div class="metric-value">3 <span>uyarı</span></div><div class="metric-foot">Son uyarı 18 dakika önce</div></article>
+    </section>
+
+    <div class="dashboard-columns">
+        <section class="panel-card devices-panel" aria-labelledby="devices-title">
+            <div class="panel-heading"><div><h2 id="devices-title">Cihazlar</h2><p>Ağınızda görülen cihazlar</p></div><a class="text-link" href="#devices">Tümünü gör <span aria-hidden="true">→</span></a></div>
+            <div class="device-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Cihaz ara..." aria-label="Cihaz ara" /></label><button class="filter-button" type="button" disabled>Durum: Tümü <span aria-hidden="true">⌄</span></button></div>
+            <div class="device-table-wrap"><table class="device-table"><thead><tr><th>CİHAZ</th><th>IP ADRESİ</th><th>DURUM</th><th>GÜVEN</th><th></th></tr></thead><tbody>
+                <tr><td><div class="device-name"><span class="device-avatar phone">▯</span><span><strong>Fatih’in iPhone’u</strong><small>Apple · iPhone</small></span></div></td><td class="mono">192.168.1.12</td><td><span class="device-status online"><i></i> Çevrimiçi</span></td><td><span class="trust-pill trusted">Güvenilir</span></td><td><button class="row-more" aria-label="Fatih’in iPhone’u seçenekleri" type="button">···</button></td></tr>
+                <tr><td><div class="device-name"><span class="device-avatar laptop">▱</span><span><strong>Çalışma bilgisayarı</strong><small>Dell · Windows</small></span></div></td><td class="mono">192.168.1.24</td><td><span class="device-status online"><i></i> Çevrimiçi</span></td><td><span class="trust-pill trusted">Güvenilir</span></td><td><button class="row-more" aria-label="Çalışma bilgisayarı seçenekleri" type="button">···</button></td></tr>
+                <tr><td><div class="device-name"><span class="device-avatar tv">▰</span><span><strong>Salon televizyonu</strong><small>Samsung · Smart TV</small></span></div></td><td class="mono">192.168.1.38</td><td><span class="device-status online"><i></i> Çevrimiçi</span></td><td><span class="trust-pill trusted">Güvenilir</span></td><td><button class="row-more" aria-label="Salon televizyonu seçenekleri" type="button">···</button></td></tr>
+                <tr><td><div class="device-name"><span class="device-avatar unknown">?</span><span><strong>Bilinmeyen cihaz</strong><small>Üretici tanınmadı</small></span></div></td><td class="mono">192.168.1.57</td><td><span class="device-status online"><i></i> Çevrimiçi</span></td><td><span class="trust-pill untrusted">Tanımlanmadı</span></td><td><button class="row-more" aria-label="Bilinmeyen cihaz seçenekleri" type="button">···</button></td></tr>
+                <tr><td><div class="device-name"><span class="device-avatar speaker">◖</span><span><strong>Mutfak hoparlörü</strong><small>Google · Nest Mini</small></span></div></td><td class="mono">192.168.1.44</td><td><span class="device-status offline"><i></i> Çevrimdışı</span></td><td><span class="trust-pill trusted">Güvenilir</span></td><td><button class="row-more" aria-label="Mutfak hoparlörü seçenekleri" type="button">···</button></td></tr>
+            </tbody></table></div>
+            <div class="table-footer"><span>14 cihazdan 5’i gösteriliyor</span><a class="text-link" href="#devices">Cihaz listesine git <span aria-hidden="true">→</span></a></div>
+        </section>
+
+        <aside class="side-column">
+            <section class="panel-card alerts-panel" aria-labelledby="alerts-title"><div class="panel-heading"><div><h2 id="alerts-title">Son uyarılar</h2><p>Takip etmeniz gerekenler</p></div><span class="alert-count">3</span></div>
+                <div class="alert-list">
+                    <article class="alert-item"><span class="alert-symbol alert-red">!</span><div><strong>Yeni cihaz algılandı</strong><p>Bilinmeyen cihaz · 192.168.1.57</p><time>18 dk önce</time></div><span class="alert-unread"></span></article>
+                    <article class="alert-item"><span class="alert-symbol alert-amber">⌁</span><div><strong>Riskli port açık</strong><p>Çalışma bilgisayarı · Port 3389</p><time>Bugün, 09:42</time></div><span class="alert-unread"></span></article>
+                    <article class="alert-item"><span class="alert-symbol alert-blue">↻</span><div><strong>Cihaz tekrar çevrimiçi</strong><p>Mutfak hoparlörü</p><time>Dün, 21:16</time></div></article>
+                </div><a class="alerts-link" href="#alerts">Tüm uyarıları görüntüle <span aria-hidden="true">→</span></a>
+            </section>
+            <section class="agent-card"><div class="agent-top"><span class="agent-check">✓</span><span class="agent-connected">BAĞLANTI AKTİF</span></div><h3>Agent çalışıyor</h3><p>Ağınız düzenli olarak taranıyor. Son kontrol 2 dakika önce yapıldı.</p><div class="agent-meta"><span>Agent</span><strong>Salon PC · v1.0.2</strong></div></section>
+        </aside>
+    </div>
+    <p class="dashboard-disclaimer">Bu ekran tasarım önizlemesidir. Cihaz, ağ ve uyarı bilgileri örnek veridir.</p>
+</div>

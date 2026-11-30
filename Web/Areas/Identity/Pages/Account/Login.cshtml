@@ -1,0 +1,31 @@
+﻿@page
+@model Web.Areas.Identity.Pages.Account.LoginModel
+@{
+    Layout = "/Views/Shared/_AuthLayout.cshtml";
+    ViewData["Title"] = "Giriş yap";
+}
+
+<div class="auth-card auth-card-login">
+    <div class="auth-kicker"><span class="auth-kicker-line"></span> TEKRAR HOŞ GELDİNİZ</div>
+    <h1>Hesabınıza giriş yapın</h1>
+    <p class="auth-intro">Ağınızın güncel durumunu görmek için giriş yapın.</p>
+
+    <form method="post" asp-route-returnUrl="@Model.ReturnUrl" class="auth-form">
+        <div asp-validation-summary="ModelOnly" class="auth-validation-summary" role="alert"></div>
+        <div class="auth-field">
+            <label asp-for="Input.UserNameOrEmail"></label>
+            <div class="auth-input-wrap"><span class="auth-field-icon" aria-hidden="true">◎</span><input asp-for="Input.UserNameOrEmail" class="auth-input" placeholder="Kullanıcı adınız veya e-posta adresiniz" autocomplete="username" autofocus /></div>
+            <span asp-validation-for="Input.UserNameOrEmail" class="auth-field-error"></span>
+        </div>
+        <div class="auth-field">
+            <div class="auth-label-row"><label asp-for="Input.Password"></label></div>
+            <div class="auth-input-wrap"><span class="auth-field-icon" aria-hidden="true">⌑</span><input asp-for="Input.Password" class="auth-input auth-password-input" placeholder="Şifreniz" autocomplete="current-password" /><button class="password-toggle" type="button" data-password-toggle="Input_Password" aria-label="Şifreyi göster" aria-pressed="false">Göster</button></div>
+            <span asp-validation-for="Input.Password" class="auth-field-error"></span>
+        </div>
+        <label class="remember-row"><input asp-for="Input.RememberMe" /><span class="remember-box" aria-hidden="true"></span><span>Oturumumu açık tut</span></label>
+        <button type="submit" class="auth-submit">Giriş yap <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Henüz hesabınız yok mu? <a asp-page="/Account/Register" asp-route-returnUrl="@Model.ReturnUrl">Hesap oluşturun</a></p>
+    <div class="auth-secure-note"><span aria-hidden="true">◇</span><span>Güvenli bağlantı ile korunuyorsunuz. <a asp-area="" asp-controller="Home" asp-action="Privacy">Gizlilik sözleşmesi</a>.</span></div>
+</div>
+

@@ -1,0 +1,41 @@
+﻿@page
+@model Web.Areas.Identity.Pages.Account.RegisterModel
+@{
+    Layout = "/Views/Shared/_AuthLayout.cshtml";
+    ViewData["Title"] = "Hesap oluştur";
+}
+
+<div class="auth-card auth-card-register">
+    <div class="auth-kicker"><span class="auth-kicker-line"></span> NETSENTIEL’E KATILIN</div>
+    <h1>Hesabınızı oluşturun</h1>
+    <p class="auth-intro">Ağınızı güvenle izlemeye başlamak için bilgilerinizi girin.</p>
+
+    <form method="post" asp-route-returnUrl="@Model.ReturnUrl" class="auth-form">
+        <div asp-validation-summary="ModelOnly" class="auth-validation-summary" role="alert"></div>
+        <div class="auth-field">
+            <label asp-for="Input.UserName"></label>
+            <div class="auth-input-wrap"><span class="auth-field-icon" aria-hidden="true">◎</span><input asp-for="Input.UserName" class="auth-input" placeholder="Örn. fatih_yilmaz" autocomplete="username" autofocus /><span class="auth-input-check" aria-hidden="true">✓</span></div>
+            <span asp-validation-for="Input.UserName" class="auth-field-error"></span>
+        </div>
+        <div class="auth-field">
+            <label asp-for="Input.Email"></label>
+            <div class="auth-input-wrap"><span class="auth-field-icon" aria-hidden="true">✉</span><input asp-for="Input.Email" class="auth-input" placeholder="ornek@eposta.com" autocomplete="email" /></div>
+            <span asp-validation-for="Input.Email" class="auth-field-error"></span>
+        </div>
+        <div class="auth-field">
+            <label asp-for="Input.Password"></label>
+            <div class="auth-input-wrap"><span class="auth-field-icon" aria-hidden="true">⌑</span><input asp-for="Input.Password" class="auth-input auth-password-input" placeholder="Güçlü bir şifre belirleyin" autocomplete="new-password" /><button class="password-toggle" type="button" data-password-toggle="Input_Password" aria-label="Şifreyi göster" aria-pressed="false">Göster</button></div>
+            <span asp-validation-for="Input.Password" class="auth-field-error"></span>
+            <span class="auth-field-hint">En az 8 karakter; büyük/küçük harf, rakam ve özel karakter kullanın.</span>
+        </div>
+        <div class="auth-field">
+            <label asp-for="Input.ConfirmPassword"></label>
+            <div class="auth-input-wrap"><span class="auth-field-icon" aria-hidden="true">⌑</span><input asp-for="Input.ConfirmPassword" class="auth-input auth-password-input" placeholder="Şifrenizi yeniden yazın" autocomplete="new-password" /><button class="password-toggle" type="button" data-password-toggle="Input_ConfirmPassword" aria-label="Şifre tekrarını göster" aria-pressed="false">Göster</button></div>
+            <span asp-validation-for="Input.ConfirmPassword" class="auth-field-error"></span>
+        </div>
+        <button type="submit" class="auth-submit">Ücretsiz hesap oluştur <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Zaten hesabınız var mı? <a asp-page="/Account/Login" asp-route-returnUrl="@Model.ReturnUrl">Giriş yapın</a></p>
+    <div class="auth-secure-note"><span aria-hidden="true">◇</span><span>Bilgileriniz güvenli şekilde saklanır. <a asp-area="" asp-controller="Home" asp-action="Privacy">Gizlilik sözleşmesini inceleyin</a>.</span></div>
+</div>
+

@@ -1,18 +1,22 @@
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using NetSentiel.Infrastructure;
 using NetSentiel.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1) Veritabanı (Infrastructure katmanındaki kayıt metodu)
+// 1) VeritabanÄ± (Infrastructure katmanÄ±ndaki kayÄ±t metodu)
 builder.Services.AddInfrastructure(builder.Configuration);
 
-// 2) Kayıt/giriş sistemi (Identity), verileri AppDbContext'e yazar
+// 2) KayÄ±t/giriÅŸ sistemi (Identity), verileri AppDbContext'e yazar
 builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 {
-    // Şimdilik false: e-posta gönderimi yazana kadar kayıt olunca direkt giriş yapılabilsin.
-    // E-posta doğrulamayı ilerleyen aşamada true yapacağız.
     options.SignIn.RequireConfirmedAccount = false;
+    options.User.RequireUniqueEmail = true;
+    options.Password.RequiredLength = 8;
+    options.Password.RequireDigit = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireNonAlphanumeric = true;
 })
     .AddEntityFrameworkStores<AppDbContext>();
 
@@ -29,8 +33,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
-app.UseAuthentication(); // "Kimsin?" (UseAuthorization'dan ÖNCE olmalı)
-app.UseAuthorization();  // "Buna iznin var mı?"
+app.UseAuthentication(); // "Kimsin?" (UseAuthorization'dan Ã–NCE olmalÄ±)
+app.UseAuthorization();  // "Buna iznin var mÄ±?"
 
 app.MapStaticAssets();
 
@@ -39,7 +43,7 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-app.MapRazorPages() // Identity'nin hazır Register/Login sayfaları için
+app.MapRazorPages() // Identity'nin hazÄ±r Register/Login sayfalarÄ± iÃ§in
     .WithStaticAssets();
 
 app.Run();
